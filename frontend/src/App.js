@@ -74,9 +74,11 @@ function App() {
   }, [originalComposite, lut, previewImage]);
 
   useEffect(() => {
-    const timer = setTimeout(updateLive, 80);
-    return () => clearTimeout(timer);
-  }, [lut, updateLive]);
+    if (showGradationPanel) {
+      const timer = setTimeout(updateLive, 80);
+      return () => clearTimeout(timer);
+    }
+  }, [lut, updateLive, showGradationPanel]);
 
   const addLayer = (file) => {
     const reader = new FileReader();
@@ -236,7 +238,6 @@ function App() {
             <button
               onClick={() => {
                 setShowGradationPanel(false); 
-                alert('Хорошего вам денёчка!');
               }}
               style={{ padding: '12px 24px', background: '#666', color: 'white', border: 'none', borderRadius: 4 }}
             >

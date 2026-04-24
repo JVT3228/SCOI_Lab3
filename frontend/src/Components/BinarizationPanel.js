@@ -43,7 +43,12 @@ const BinarizationPanel = ({ originalImage, onApply, onClose }) => {
     setIsLoading(false);
   }, [originalImage, method, a, k, alpha, isLocal]);
 
+  const isFirstRender = React.useRef(true);
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
     const timer = setTimeout(updatePreview, 250);
     return () => clearTimeout(timer);
   }, [updatePreview]);
